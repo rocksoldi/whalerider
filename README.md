@@ -72,15 +72,6 @@ Can financially strong Nasdaq-100 stocks recover after breaking below monthly su
 </details>
 
 <details>
-<summary>Trade plan and market data</summary>
-
-![WhaleRider’s Pivot Spring trade plan viewer](assets/report-gallery/trade-plan.png)
-
-![AAPL price candles from the Pivot Spring trade window](assets/report-gallery/ticker-series.png)
-
-</details>
-
-<details>
 <summary>Pivot Spring and Dip Reversion comparison</summary>
 
 ![Pivot Spring and Dip Reversion comparison scoreboard](assets/report-gallery/compare-summary.png)
