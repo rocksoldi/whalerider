@@ -1,7 +1,7 @@
 {
   "repository": "rocksoldi/whalerider",
-  "description": "Systematic research infrastructure for your preferred AI. Build validated research rules, run historical simulations, and analyze results through MCP, VS Code, or the CLI.",
-  "homepage": "https://www.whalerider.org/",
+  "description": "Systematic trading research with WhaleRider Studio and MCP. Explore the Researcher’s Zone, inspect strategy definitions, and compare backtest results.",
+  "homepage": "https://whalerider.org/",
   "topics": ["mcp", "systematic-research", "historical-simulation", "backtesting", "quantitative-research", "yaml", "cli", "vscode"],
   "social_preview": "assets/social-preview.png"
 }

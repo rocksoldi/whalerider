@@ -1,109 +1,100 @@
-<p align="center">
-  <a href="https://www.whalerider.org/">
-    <picture>
-      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg" />
-      <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg" />
-      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-      <img src="assets/hero-light.svg" width="1200" alt="WhaleRider. Any LLM. One framework. Build. Simulate. Analyze. Systematic research infrastructure." />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <strong><a href="https://www.whalerider.org/account/api">Connect WhaleRider →</a></strong>
-  &nbsp; · &nbsp;
-  <a href="https://www.whalerider.org/sessions">Real Sessions</a>
-  &nbsp; · &nbsp;
-  <a href="https://www.whalerider.org/docs">Documentation</a>
-  &nbsp; · &nbsp;
-  <a href="https://www.whalerider.org/pricing">Pricing</a>
-</p>
-
 # WhaleRider
 
-**Build. Simulate. Analyze.**
+**Put your trading ideas to the test.**
 
-WhaleRider brings systematic research infrastructure to the LLM and tools you already use.
+Define a research hypothesis, turn it into inspectable trading rules, and backtest it on historical data. Review performance and drawdowns, trace results to individual trades, and compare runs in WhaleRider Studio or your AI client.
 
-Describe your own rules in natural language. WhaleRider turns them into validated, editable research artifacts, runs historical simulations using market and financial data, and helps you explore the results. Continue in your AI conversation, open the YAML in VS Code, or work through the CLI.
+[Researcher’s Zone](https://whalerider.org/docs) · [Connect an AI client](https://whalerider.org/docs#ai-connect) · [Open Studio](https://whalerider.org/) · [Explore sample reports](https://whalerider.org/#report-gallery)
 
-**Works with any MCP-compatible AI, online or desktop.**
+## Researcher’s Zone
 
-This repository is the public companion to [whalerider.org](https://www.whalerider.org/): connection guides, research examples, and developer workflows. The hosted platform and its implementation are maintained separately.
+Use the website reference to check what goes into a backtest and how to read its results.
 
-## One conversation. The complete research workflow.
-
-| Build | Simulate | Analyze |
-| --- | --- | --- |
-| Describe your universe, indicators, entry and exit rules, and risk assumptions. Create validated definitions that you can inspect and edit. | Choose the historical period and starting capital. Run your definitions in a simulated account and follow the run to completion. | Explore performance, drawdowns, simulated trades, annual returns, monthly heatmaps, and equity curves. Keep asking questions. |
-
-For example, after connecting WhaleRider:
-
-> Create a trade plan named WEAK_IBS_TRADE_PLAN. Use a maximum holding period of 60 days and a universe containing only SPY. Enter when IBS is below 0.1 and exit when IBS is above 0.8.
-
-Then create the risk policy, strategy, and simulation, run it, and ask about the results. The [complete WEAK_IBS session](https://www.whalerider.org/sessions/weak-ibs) shows this workflow with its generated definitions and recorded analysis.
-
-## See the research behind the product
-
-<a href="https://www.whalerider.org/sessions/pivot-spring">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/pivot-spring-mobile-dark.svg" />
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/pivot-spring-mobile-light.svg" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pivot-spring-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/pivot-spring-light.svg" />
-    <img src="assets/pivot-spring-light.svg" width="1200" alt="PIVOT_SPRING realized historical simulation, January 2016–June 2026: total return 2,239.39%, CAGR 35.03%, maximum drawdown 23.91%, and 1,135 completed trades. The 2026 annual bar is a partial-year result through June 30. Open the full session for assumptions and analysis." />
-  </picture>
-</a>
-
-The recorded Pivot Spring run starts with **$100,000** and ends at **$2,339,391.78** in realized account value: **+2,239.39% total return**, **35.03% CAGR**, **23.91% maximum drawdown**, and **1,135 completed trades** from January 2016 through June 2026. Results exclude open-position valuations; 2026 annual returns cover only the first half of the year.
-
-| Real session | Research question | Explore |
-| --- | --- | --- |
-| **PIVOT_SPRING** · NASDAQ-100 · Jan 2016–Jun 2026 | Can financial strength and a staged recovery from monthly support form a systematic rule set? | [Full conversation](https://www.whalerider.org/sessions/pivot-spring) · [Local example](examples/pivot-spring/README.md) |
-| **WEAK_IBS** · SPY · 2006–2025 | What happens when a single-ticker rule enters at low internal bar strength and exits at high internal bar strength? | [Full conversation](https://www.whalerider.org/sessions/weak-ibs) · [Local example](examples/weak-ibs/README.md) |
-
-These are recorded historical simulations. Results depend on the definitions, data, period, and modeling assumptions; they do not guarantee future results. [Session details and source data](docs/real-sessions.md).
-
-[Watch the 42-second introduction](https://www.whalerider.org/#intro-video-title) or [browse all real sessions](https://www.whalerider.org/sessions).
-
-## Everything you need for systematic strategy research
-
-| Capability | What you can do |
+| Area | Official documentation |
 | --- | --- |
-| **Your preferred AI** | Build, refine, simulate, and analyze through an MCP connection. |
-| **VS Code IntelliSense** | Edit generated YAML with completion, hover documentation, and schema-aware diagnostics. |
-| **CLI and automation** | Compile definitions, deploy artifacts, start simulations, and retrieve results from scripts. |
-| **An expressive language** | Combine indicators, signals, sequential criteria, position controls, and reusable risk policies. |
-| **Multi-domain data** | Research price, financial statements, ratios, analyst ratings, Treasury yields, institutional ownership, macro, insider activity, and more. |
-| **Historical simulation** | Inspect performance, simulated positions, and the periods behind the headline results. |
+| Get started | [Run your first backtest](https://whalerider.org/docs#first-backtest) · [Sign-in and access keys](https://whalerider.org/docs#access) · [VS Code plugin](https://whalerider.org/docs#vscode) |
+| Authoring | [Artifact model](https://whalerider.org/docs#artifacts) · [Data domains](https://whalerider.org/docs#domains) · [Indicators, signals, and criteria](https://whalerider.org/docs#logic) · [Risk and allocation](https://whalerider.org/docs#risk) |
+| Reference | [Simulation](https://whalerider.org/docs#simulation) · [Results and analysis](https://whalerider.org/docs#results) |
 
-## Connect and start building
+## Research in your AI client
 
-1. **Get workspace access.** Open [Connect WhaleRider](https://www.whalerider.org/account/api) and follow the access-key flow.
-2. **Connect your AI.** Add the MCP server URL below to a compatible AI client. Enter your workspace admin access key on WhaleRider’s authorization page.
-3. **Describe your research rules.** Ask WhaleRider to create and validate a trade plan. Continue with a risk policy, strategy, and historical simulation.
-4. **Explore the completed run.** Ask for the summary, annual returns, drawdown periods, or individual simulated trades.
+Connect WhaleRider in ChatGPT, Claude, Grok, or another client with remote MCP support. Use your workspace access key on WhaleRider’s authorization page. [Connection guide](https://whalerider.org/docs#ai-connect)
 
 ```text
 https://mcp.whalerider.org
 ```
 
-[Connection guide](docs/getting-started.md) · [Current access and pricing](https://www.whalerider.org/pricing)
+- **Describe your strategy.** Create and validate trade plans, risk policies, strategies, and simulations as editable YAML.
+- **Run a backtest.** Start a deterministic or shuffled run and check its status.
+- **Review the results.** Open scorecards, equity curves, and return charts. Use trade details, the daily ledger, and comparisons to investigate what drove the results. Compatible clients display the native reports as MCP Apps.
 
-## Go deeper
+## Pivot Spring
 
-- [Examples](examples/README.md): complete research definitions and templates for your own workspace.
-- [Artifact model](docs/artifact-model.md): how trade plans, risk policies, strategies, and simulations fit together.
-- [CLI and VS Code](docs/developer-tools.md): local compilation, deployment order, simulation, and result inspection.
-- [Product documentation](https://www.whalerider.org/docs): the complete language and command reference.
+Can financially strong Nasdaq-100 stocks recover after breaking below monthly support? Pivot Spring combines point-in-time index membership, fundamental filters, and a staged recovery rule. The screenshots follow the recorded Studio sample run from its scorecard to individual trades and show how it compares with Dip Reversion over the same period.
 
-## Help and contact
+[Explore the interactive reports](https://whalerider.org/#report-gallery) · [View the Pivot Spring definitions](examples/pivot-spring/README.md)
 
-For access, account, billing, or private support, contact [whalerider@rocksoldi.com](mailto:whalerider@rocksoldi.com). For a correction to these guides or examples, [open an issue](https://github.com/rocksoldi/whalerider/issues) or read [Contributing](CONTRIBUTING.md).
+![Pivot Spring performance scorecard](assets/report-gallery/summary.png)
 
----
+<details>
+<summary>Equity, annual performance, and monthly heatmap</summary>
 
-Software for user-directed research and historical simulation. WhaleRider does not execute trades, place orders, provide investment recommendations, manage assets, enable transactions, or provide brokerage services. Historical and simulated results do not guarantee future results.
+![Pivot Spring marked account equity](assets/report-gallery/equity.png)
 
-WhaleRider © 2026 ROCKSOLDI LTD. [Terms](https://www.whalerider.org/terms) · [Privacy](https://www.whalerider.org/privacy) · [Refund policy](https://www.whalerider.org/refund-policy)
+![Pivot Spring annual performance](assets/report-gallery/annual.png)
+
+![Pivot Spring monthly performance heatmap](assets/report-gallery/monthly.png)
+
+</details>
+
+<details>
+<summary>Trade list, candlesticks, returns, and stock selection</summary>
+
+![Pivot Spring trade list](assets/report-gallery/trades.png)
+
+![AAPL candlestick chart with Pivot Spring entry and exit markers](assets/report-gallery/trade-0.png)
+
+![Pivot Spring trade-return distribution](assets/report-gallery/trade-distribution.png)
+
+![Pivot Spring stock selection against a randomized control](assets/report-gallery/selection.png)
+
+</details>
+
+<details>
+<summary>Ledger and daily snapshots</summary>
+
+![Pivot Spring account ledger](assets/report-gallery/ledger.png)
+
+![Pivot Spring daily account snapshots](assets/report-gallery/daily-account-snapshots.png)
+
+![Pivot Spring daily position snapshots](assets/report-gallery/daily-position-snapshots.png)
+
+</details>
+
+<details>
+<summary>Trade plan and market data</summary>
+
+![WhaleRider’s Pivot Spring trade plan viewer](assets/report-gallery/trade-plan.png)
+
+![AAPL price candles from the Pivot Spring trade window](assets/report-gallery/ticker-series.png)
+
+</details>
+
+<details>
+<summary>Pivot Spring and Dip Reversion comparison</summary>
+
+![Pivot Spring and Dip Reversion comparison scoreboard](assets/report-gallery/compare-summary.png)
+
+![Pivot Spring and Dip Reversion equity comparison](assets/report-gallery/compare.png)
+
+![Pivot Spring and Dip Reversion annual performance comparison](assets/report-gallery/compare-annual.png)
+
+![Pivot Spring and Dip Reversion monthly performance comparison](assets/report-gallery/compare-monthly.png)
+
+![Pivot Spring and Dip Reversion performance distribution](assets/report-gallery/compare-distribution.png)
+
+</details>
+
+## Plugins
+
+The OpenAI and Claude packages live in [`plugins/`](plugins/README.md).

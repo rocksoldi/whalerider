@@ -59,7 +59,7 @@
             {
               "description": "Show an equity curve",
               "prompt": "Show the equity curve for my latest completed simulation run.",
-              "tools_triggered": "chart_equity_curve",
+              "tools_triggered": "chart_simulation_equity_curve",
               "expected_behavior": "Displays an interactive equity curve chart for the run."
             }
           ],

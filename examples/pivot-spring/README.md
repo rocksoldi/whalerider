@@ -26,7 +26,7 @@ The risk policy caps one position at 30% of current equity, sets a minimum posit
 | [Strategy](pivot-spring.strategy.yaml) | Uses the exact names of the included trade plan and risk policy. |
 | [Simulation](pivot-spring.simulation.yaml) | Uses the included strategy name; review the period and starting cash. |
 
-The strategy and simulation definitions use portable artifact names. Deploy their dependencies first. See the [deployment walkthrough](../../docs/developer-tools.md#compile-and-deploy-in-order). The example files preserve the published rule logic; using the same definitions does not promise that a new run will reproduce historical results exactly.
+The strategy and simulation definitions use portable artifact names. Deploy their dependencies first. A new run uses the data and runtime available at execution time. [Official artifact reference](https://whalerider.org/docs#artifacts)
 
 ## Recorded historical result
 

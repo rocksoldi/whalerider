@@ -1,6 +1,6 @@
 # Keeping the public presence aligned
 
-The public website is the source for product positioning, access flow, availability, and product scope. This repository adds portable examples and concise developer guides.
+The public website is the source for product guides, access, and availability. This repository houses the plugin packages, portable examples, and screenshot gallery.
 
 ## Repository settings
 
@@ -11,7 +11,7 @@ After publishing the repository content, apply the description and homepage thro
 If using GitHub CLI, the description and homepage can also be set with:
 
 ```text
-gh repo edit rocksoldi/whalerider --description "Systematic research infrastructure for your preferred AI. Build validated research rules, run historical simulations, and analyze results through MCP, VS Code, or the CLI." --homepage "https://www.whalerider.org/"
+gh repo edit rocksoldi/whalerider --description "Systematic trading research with WhaleRider Studio and MCP. Explore the Researcher’s Zone, inspect strategy definitions, and compare backtest results." --homepage "https://whalerider.org/"
 ```
 
 ## Content updates
@@ -20,10 +20,10 @@ When the website changes, review these items together:
 
 | Website change | Repository files to review |
 | --- | --- |
-| Hero, description, or brand | README, hero assets, social preview, repository metadata |
-| Access flow or MCP endpoint | README and getting-started guide |
-| CLI or schema | Developer guide, artifact guide, and example YAML |
-| Featured research sessions | Session guide, example notes, source data, and session images |
+| Product description or brand | README, social preview, repository metadata |
+| Access flow or MCP endpoint | README links to the official documentation |
+| Schema | Example YAML |
+| Studio reports or MCP capabilities | README gallery and links to the sample reports |
 | Product scope | README footer and product descriptions |
 
 Link to current pricing rather than repeating a price in this repository. Client setup menus should remain in the clients' current documentation rather than being frozen here.
@@ -36,4 +36,4 @@ The featured annual-return bars are drawn from the CSV files in the example dire
 
 Example YAML is adapted from the website's published session definitions. Trade-plan and risk-policy logic is preserved. Strategy and simulation references are replaced with explicit workspace-ID placeholders. Historical run IDs appear only in the session notes as provenance.
 
-Check all local links and render the README in light and dark themes before publishing. Compile trade plans and risk policies, then verify strategy and simulation templates using temporary valid identifiers. Do not deploy or start a simulation as part of documentation validation.
+Check local links before publishing. For changes to example definitions, compile the trade plan and risk policy, then compile the strategy and simulation using the names in the example YAML. Local compilation is sufficient for documentation validation.
