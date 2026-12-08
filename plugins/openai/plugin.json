@@ -20,7 +20,7 @@
         "longDescription": "WhaleRider turns a trading idea into validated Trade Plan, Risk Policy, Strategy and Simulation definitions, runs historical simulations, and presents the results as performance summaries, trade lists, candlestick views and charts. WhaleRider is a research and historical-simulation platform. It does not place trades, connect to brokerage accounts, or move money.",
         "developerName": "ROCKSOLDI LTD",
         "category": "Finance",
-        "websiteURL": "https://www.whalerider.org",
+        "websiteURL": "https://whalerider.org/#report-gallery",
         "supportURL": "https://www.whalerider.org/docs",
         "privacyPolicyURL": "https://www.whalerider.org/privacy",
         "termsOfServiceURL": "https://www.whalerider.org/terms",
@@ -33,34 +33,39 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Create a trade plan",
-              "prompt": "Create a trade plan named SPY_RSI that buys SPY when RSI(14) is below 30 and exits when RSI(14) is above 55.",
-              "tools_triggered": "create_artifact",
-              "expected_behavior": "Creates and validates a Trade Plan definition and returns its YAML and definition ID."
+              "description": "Show monthly returns",
+              "prompt": "Show a heatmap of monthly realized returns for my latest completed simulation run.",
+              "tools_triggered": "chart_simulation_monthly_performance_heatmap",
+              "expected_behavior": "Displays an interactive heatmap of monthly realized returns for the completed run, with missing months left blank.",
+              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/monthly.png"
             },
             {
-              "description": "List saved trade plans",
-              "prompt": "List my trade plans.",
-              "tools_triggered": "list_trade_plans_data",
-              "expected_behavior": "Returns the saved Trade Plans with names and definition IDs."
+              "description": "Inspect a completed trade",
+              "prompt": "For my latest completed simulation run, show daily candlesticks for the closed trade with the earliest entry. Mark its entry and exit and show its gross profit or loss.",
+              "tools_triggered": "chart_simulation_trade",
+              "expected_behavior": "Displays an interactive daily candlestick chart for the selected trade with entry and exit markers, trade prices, and gross profit or loss.",
+              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/trade-0.png"
             },
             {
-              "description": "Run a historical simulation",
-              "prompt": "Run my SPY_RSI simulation and tell me when it finishes.",
-              "tools_triggered": "run_simulation, wait_for_simulation_run",
-              "expected_behavior": "Starts a historical simulation run and reports its final status."
+              "description": "Compare completed simulation runs",
+              "prompt": "Compare the equity curves of my two most recent completed simulation runs on one chart.",
+              "tools_triggered": "chart_simulation_comparison_equity_curve",
+              "expected_behavior": "Displays an interactive equity comparison with a labeled weekly marked account value curve for each completed run.",
+              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/compare.png"
             },
             {
               "description": "Summarize a simulation",
-              "prompt": "Summarize the results of my latest completed simulation run.",
-              "tools_triggered": "get_simulation_summary",
-              "expected_behavior": "Returns headline performance statistics for the completed run."
+              "prompt": "Show the performance scorecard for my latest completed simulation run.",
+              "tools_triggered": "chart_simulation_performance_scorecard",
+              "expected_behavior": "Displays an interactive scorecard with headline performance statistics for the completed run.",
+              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/summary.png"
             },
             {
               "description": "Show an equity curve",
               "prompt": "Show the equity curve for my latest completed simulation run.",
               "tools_triggered": "chart_simulation_equity_curve",
-              "expected_behavior": "Displays an interactive equity curve chart for the run."
+              "expected_behavior": "Displays an interactive equity curve chart for the run.",
+              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/equity.png"
             }
           ],
           "negative": [
