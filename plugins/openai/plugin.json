@@ -33,39 +33,39 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Show monthly returns",
-              "prompt": "Show a heatmap of monthly realized returns for my latest completed simulation run.",
-              "tools_triggered": "chart_simulation_monthly_performance_heatmap",
-              "expected_behavior": "Displays an interactive heatmap of monthly realized returns for the completed run, with missing months left blank.",
-              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/monthly.png"
-            },
-            {
-              "description": "Inspect a completed trade",
-              "prompt": "For my latest completed simulation run, show daily candlesticks for the closed trade with the earliest entry. Mark its entry and exit and show its gross profit or loss.",
-              "tools_triggered": "chart_simulation_trade",
-              "expected_behavior": "Displays an interactive daily candlestick chart for the selected trade with entry and exit markers, trade prices, and gross profit or loss.",
-              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/trade-0.png"
-            },
-            {
-              "description": "Compare completed simulation runs",
-              "prompt": "Compare the equity curves of my two most recent completed simulation runs on one chart.",
-              "tools_triggered": "chart_simulation_comparison_equity_curve",
-              "expected_behavior": "Displays an interactive equity comparison with a labeled weekly marked account value curve for each completed run.",
-              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/compare.png"
-            },
-            {
               "description": "Summarize a simulation",
               "prompt": "Show the performance scorecard for my latest completed simulation run.",
               "tools_triggered": "chart_simulation_performance_scorecard",
               "expected_behavior": "Displays an interactive scorecard with headline performance statistics for the completed run.",
-              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/summary.png"
+              "expected_output_url": "https://raw.githubusercontent.com/rocksoldi/whalerider/main/assets/report-gallery/summary.png"
             },
             {
               "description": "Show an equity curve",
               "prompt": "Show the equity curve for my latest completed simulation run.",
               "tools_triggered": "chart_simulation_equity_curve",
               "expected_behavior": "Displays an interactive equity curve chart for the run.",
-              "expected_output_url": "https://github.com/rocksoldi/whalerider/blob/main/assets/report-gallery/equity.png"
+              "expected_output_url": "https://raw.githubusercontent.com/rocksoldi/whalerider/main/assets/report-gallery/equity.png"
+            },
+            {
+              "description": "Show monthly returns",
+              "prompt": "Show a heatmap of monthly realized returns for my latest completed simulation run.",
+              "tools_triggered": "chart_simulation_monthly_performance_heatmap",
+              "expected_behavior": "Displays an interactive heatmap of monthly realized returns for the completed run, with missing months left blank.",
+              "expected_output_url": "https://raw.githubusercontent.com/rocksoldi/whalerider/main/assets/report-gallery/monthly.png"
+            },
+            {
+              "description": "Compare completed simulation runs",
+              "prompt": "Compare the equity curves of my two most recent completed simulation runs on one chart.",
+              "tools_triggered": "chart_simulation_comparison_equity_curve",
+              "expected_behavior": "Displays an interactive equity comparison with a labeled weekly marked account value curve for each completed run.",
+              "expected_output_url": "https://raw.githubusercontent.com/rocksoldi/whalerider/main/assets/report-gallery/compare.png"
+            },
+            {
+              "description": "Inspect a completed trade",
+              "prompt": "For my latest completed simulation run, show daily candlesticks for the closed trade with the earliest entry. Mark its entry and exit and show its gross profit or loss.",
+              "tools_triggered": "chart_simulation_trade",
+              "expected_behavior": "Displays an interactive daily candlestick chart for the selected trade with entry and exit markers, trade prices, and gross profit or loss.",
+              "expected_output_url": "https://raw.githubusercontent.com/rocksoldi/whalerider/main/assets/report-gallery/trade-0.png"
             }
           ],
           "negative": [
