@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "whalerider",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build validated trading-research definitions, run historical simulations, and explore the results through WhaleRider.",
   "author": {
     "name": "ROCKSOLDI LTD",
@@ -24,7 +24,7 @@
         "supportURL": "https://www.whalerider.org/docs",
         "privacyPolicyURL": "https://www.whalerider.org/privacy",
         "termsOfServiceURL": "https://www.whalerider.org/terms",
-        "defaultPrompt": ["Create a simple SPY trade plan and simulate it."],
+        "defaultPrompt": ["Show the performance scorecard for my latest completed backtest."],
         "brandColor": "#0B1F3A",
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/icon.png"
@@ -88,7 +88,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial release."
+        "release_notes": "Updated the listing website link and default prompt. Added five report review cases with direct screenshot links."
       }
     }
   }
