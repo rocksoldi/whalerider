@@ -2,9 +2,9 @@
 
 **Put your trading ideas to the test.**
 
-Define a research hypothesis, turn it into inspectable trading rules, and backtest it on historical data. Review performance and drawdowns, trace results to individual trades, and compare runs in WhaleRider Studio or your AI client.
+Define a research hypothesis, turn it into inspectable trading rules, and backtest it on historical data. Review performance and drawdowns, trace results to individual trades, and compare runs in WhaleRider Lab or in your AI client through MCP. Every plan includes both.
 
-[Researcher’s Zone](https://whalerider.org/docs) · [Connect an AI client](https://whalerider.org/docs#ai-connect) · [Open Studio](https://whalerider.org/) · [Explore sample reports](https://whalerider.org/#report-gallery)
+[Researcher’s Zone](https://whalerider.org/docs) · [Connect an AI client](https://whalerider.org/docs#ai-connect) · [Open Lab](https://whalerider.org/) · [Explore sample reports](https://whalerider.org/#report-gallery)
 
 ## Researcher’s Zone
 
@@ -30,7 +30,7 @@ https://mcp.whalerider.org
 
 ## Pivot Spring
 
-Can financially strong Nasdaq-100 stocks recover after breaking below monthly support? Pivot Spring combines point-in-time index membership, fundamental filters, and a staged recovery rule. The screenshots follow the recorded Studio sample run from its scorecard to individual trades and show how it compares with Dip Reversion over the same period.
+Can financially strong Nasdaq-100 stocks recover after breaking below monthly support? Pivot Spring combines point-in-time index membership, fundamental filters, and a staged recovery rule. The screenshots follow the recorded sample run from its scorecard to individual trades and show how it compares with Dip Reversion over the same period.
 
 [Explore the interactive reports](https://whalerider.org/#report-gallery) · [View the Pivot Spring definitions](examples/pivot-spring/README.md)
 

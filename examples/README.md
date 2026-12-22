@@ -1,6 +1,6 @@
 # Research examples
 
-[WhaleRider](../README.md) · [Studio sample reports](https://whalerider.org/#report-gallery)
+[WhaleRider](../README.md) · [Sample reports](https://whalerider.org/#report-gallery)
 
 These examples preserve the definitions and results from two recorded research sessions. Start with Weak IBS for a small rule set, or explore Pivot Spring for sequential criteria and financial data.
 

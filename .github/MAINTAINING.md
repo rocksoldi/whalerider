@@ -11,7 +11,7 @@ After publishing the repository content, apply the description and homepage thro
 If using GitHub CLI, the description and homepage can also be set with:
 
 ```text
-gh repo edit rocksoldi/whalerider --description "Systematic trading research with WhaleRider Studio and MCP. Explore the Researcher’s Zone, inspect strategy definitions, and compare backtest results." --homepage "https://whalerider.org/"
+gh repo edit rocksoldi/whalerider --description "Systematic trading research with WhaleRider Lab and MCP. Explore the Researcher’s Zone, inspect strategy definitions, and compare backtest results." --homepage "https://whalerider.org/"
 ```
 
 ## Content updates
@@ -23,7 +23,7 @@ When the website changes, review these items together:
 | Product description or brand | README, social preview, repository metadata |
 | Access flow or MCP endpoint | README links to the official documentation |
 | Schema | Example YAML |
-| Studio reports or MCP capabilities | README gallery and links to the sample reports |
+| Lab reports or MCP capabilities | README gallery and links to the sample reports |
 | Product scope | README footer and product descriptions |
 
 Link to current pricing rather than repeating a price in this repository. Client setup menus should remain in the clients' current documentation rather than being frozen here.

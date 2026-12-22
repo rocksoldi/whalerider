@@ -1,6 +1,6 @@
 {
   "name": "whalerider",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Build validated trading-research definitions, run historical simulations, and explore the results through WhaleRider.",
   "author": {
     "name": "ROCKSOLDI LTD",
