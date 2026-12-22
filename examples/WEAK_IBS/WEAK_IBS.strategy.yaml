@@ -1,0 +1,33 @@
+# ==============================================================================
+# WHALERIDER STRATEGY CONFIGURATION
+# ==============================================================================
+# Artifact Name: WEAK_IBS_STRATEGY
+# Purpose: Connects one deployed trade plan to one deployed risk policy.
+# Status: Generated configuration; validation is required before deployment.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+# The strategy is unversioned, as explicitly requested.
+NAME: "WEAK_IBS_STRATEGY"
+
+# ------------------------------------------------------------------------------
+# DEPLOYED ARTIFACT REFERENCES
+# ------------------------------------------------------------------------------
+# Binds the strategy to exact artifact names within the organization.
+# Both dependencies must be deployed before deploying this strategy.
+
+# Uses the existing trade plan named by the caller for trading rules.
+# Omitting the dependency version selects the unversioned trade plan.
+TRADE_PLAN_NAME: "WEAK_IBS_TRADE_PLAN"
+
+# Uses the existing risk policy named by the caller for risk limits.
+# Omitting the dependency version selects the unversioned risk policy.
+RISK_POLICY_NAME: "WEAK_IBS_RISK_POLICY"
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================

@@ -8,22 +8,19 @@
 # WhaleRider © 2026 RockSoldi. All rights reserved.
 # ------------------------------------------------------------------------------
 
-# Identifies the strategy using the exact name supplied by the user.
+# Unversioned strategy; VERSION is intentionally omitted as requested.
 NAME: "PIVOT_SPRING_STRATEGY"
 
 # ------------------------------------------------------------------------------
 # DEPLOYED ARTIFACT REFERENCES
 # ------------------------------------------------------------------------------
-# Binds the strategy to exact artifact names supplied by the user.
-# Both dependencies must be deployed in this organization before this strategy.
-# Reference existence and artifact types require validation before deployment.
-
-# References the user-specified trade plan by its exact, case-sensitive name.
-# Indicators, signals, entry, exit, and trade-management rules remain there.
+# Binds the strategy to exact artifact names within the organization.
+# Both dependencies must be deployed before deploying this strategy.
+# Uses the user-supplied, exact trade-plan name for trading rules.
+# No dependency version is specified, selecting the unversioned trade plan.
 TRADE_PLAN_NAME: "PIVOT_SPRING_TRADE_PLAN"
-
-# References the user-specified risk policy by its exact, case-sensitive name.
-# Position-value and position-risk limits remain in that policy.
+# Uses the user-supplied, exact risk-policy name for risk limits.
+# No dependency version is specified, selecting the unversioned risk policy.
 RISK_POLICY_NAME: "PIVOT_SPRING_RISK_POLICY"
 
 # ------------------------------------------------------------------------------

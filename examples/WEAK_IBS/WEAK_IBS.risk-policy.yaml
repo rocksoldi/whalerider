@@ -1,0 +1,43 @@
+# ==============================================================================
+# WHALERIDER RISK-POLICY CONFIGURATION
+# ==============================================================================
+# Artifact Name: WEAK_IBS_RISK_POLICY
+# Purpose: Defines reusable limits for position value and loss exposure.
+# Status: Generated configuration; validation is required before deployment.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+# Defines the reusable, unversioned position-sizing policy.
+NAME: "WEAK_IBS_RISK_POLICY"
+
+# ------------------------------------------------------------------------------
+# POSITION LIMITS
+# ------------------------------------------------------------------------------
+# Defines per-position value and risk limits as percentages of account equity.
+# All percentages use current account equity at the time of sizing.
+# Actual sizing remains subject to available buying power and the strategy's
+# remaining aggregate allocation capacity; this policy adds no other limits.
+
+# Caps the market value of one new position at 100% of current account equity.
+# This cap is separate from the strategy's aggregate allocation limit.
+MAX_POSITION_VALUE_PCT: 100
+
+# Targets a maximum loss budget of 100% of current account equity per position.
+# With a positive trade-plan STOP_LOSS_ATR and current ATR, this budget limits
+# position size using the stop distance and estimated commission per share.
+# Without STOP_LOSS_ATR, value-based sizing precedes derivation of a stop price.
+# A policy-derived stop is checked only at the trade plan's evaluation interval.
+# The loss budget is a target, not a guarantee; gaps, slippage, execution delay,
+# commissions, and movement between evaluations can cause larger realized losses.
+MAX_POSITION_RISK_PCT: 100
+
+# Rejects a calculated new position worth less than 2% of current account equity.
+MIN_POSITION_VALUE_PCT: 2
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================

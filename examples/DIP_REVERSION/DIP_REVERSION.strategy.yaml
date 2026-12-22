@@ -1,0 +1,34 @@
+# ==============================================================================
+# WHALERIDER STRATEGY CONFIGURATION
+# ==============================================================================
+# Artifact Name: DIP_REVERSION_STRATEGY
+# Purpose: Connects one deployed trade plan to one deployed risk policy.
+# Status: Generated configuration; validation is required before deployment.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+# This strategy is unversioned; VERSION is intentionally omitted.
+NAME: "DIP_REVERSION_STRATEGY"
+
+# ------------------------------------------------------------------------------
+# DEPLOYED ARTIFACT REFERENCES
+# ------------------------------------------------------------------------------
+# Binds the strategy to validated, exact artifact names within the organization.
+# Both dependencies must be deployed in this organization before this strategy.
+# Uses the exact, case-sensitive trade-plan name supplied by the user.
+# Trade rules remain in this trade plan; omitted dependency version selects
+# the unversioned artifact, not the latest version.
+TRADE_PLAN_NAME: "DIP_REVERSION_TRADE_PLAN"
+
+# Uses the exact, case-sensitive risk-policy name supplied by the user.
+# Risk limits remain in this risk policy; omitted dependency version selects
+# the unversioned artifact, not the latest version.
+RISK_POLICY_NAME: "DIP_REVERSION_RISK_POLICY"
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================

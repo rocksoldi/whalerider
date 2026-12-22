@@ -1,0 +1,43 @@
+# ==============================================================================
+# WHALERIDER RISK-POLICY CONFIGURATION
+# ==============================================================================
+# Artifact Name: DIP_REVERSION_RISK_POLICY
+# Purpose: Defines reusable limits for position value and loss exposure.
+# Status: Generated configuration; validation is required before deployment.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+# Defines an unversioned, reusable per-position sizing policy.
+NAME: "DIP_REVERSION_RISK_POLICY"
+
+# ------------------------------------------------------------------------------
+# POSITION LIMITS
+# ------------------------------------------------------------------------------
+# Defines per-position value and risk limits as percentages of account equity.
+# All three limits use current account equity, not leveraged buying power.
+# Available buying power and remaining strategy allocation capacity also
+# constrain the final position size.
+
+# Caps the market value of each new position at 25% of current account equity.
+# This is separate from any aggregate strategy exposure limit.
+MAX_POSITION_VALUE_PCT: 25
+
+# Sets the target loss budget for each position to 3% of current account equity.
+# With a positive trade-plan STOP_LOSS_ATR and current ATR, this budget limits
+# position size using the estimated loss per share, including commission.
+# Without STOP_LOSS_ATR, value-based sizing occurs first, then this budget
+# determines a policy-derived stop-loss price.
+# Stops are checked only at the trade plan's evaluation interval; gaps, delays,
+# slippage, and commissions can cause realized losses to exceed this target.
+MAX_POSITION_RISK_PCT: 3
+
+# Rejects a newly sized position worth less than 1% of current account equity.
+MIN_POSITION_VALUE_PCT: 1
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================

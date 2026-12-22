@@ -1,8 +1,8 @@
 # ==============================================================================
 # WHALERIDER SIMULATION CONFIGURATION
 # ==============================================================================
-# Artifact Name: PIVOT_SPRING_SIMULATION
-# Purpose: Defines a historical single-strategy simulation and shared account model.
+# Artifact Name: DIP_REVERSION_SIMULATION
+# Purpose: Defines a historical single-strategy simulation and account model.
 # Status: Generated configuration; validation is required before execution.
 # Website: https://whalerider.org
 # WhaleRider © 2026 RockSoldi. All rights reserved.
@@ -11,31 +11,33 @@
 # ------------------------------------------------------------------------------
 # SIMULATION IDENTITY
 # ------------------------------------------------------------------------------
-# Identifies the simulation definition without creating dependent definitions.
-NAME: "PIVOT_SPRING_SIMULATION"
+# Defines an unversioned simulation using the exact requested name.
+NAME: "DIP_REVERSION_SIMULATION"
 
 # ------------------------------------------------------------------------------
 # STRATEGY ALLOCATION
 # ------------------------------------------------------------------------------
-# References the exact, case-sensitive strategy name, not a definition ID.
-# The referenced strategy must be deployed in the destination organization.
-# No strategy-specific equity-exposure cap is imposed by this simulation.
+# References only the existing unversioned DIP_REVERSION_STRATEGY.
+# Caps total strategy gross exposure at 100 percent of current account equity.
+# This cap does not reserve cash or increase available account buying power.
 STRATEGIES:
-  - STRATEGY_NAME: "PIVOT_SPRING_STRATEGY"
+  - STRATEGY_NAME: DIP_REVERSION_STRATEGY
+    MAX_EQUITY_ALLOCATION: 100
 
 # ------------------------------------------------------------------------------
-# INITIAL ACCOUNT
+# INITIAL ACCOUNT CAPITAL
 # ------------------------------------------------------------------------------
-# Starts the simulation with $100,000 in cash and account equity.
+# Starts the shared simulation account with USD 100,000 in cash and equity.
 # Margin configuration is intentionally omitted as requested.
+# Default equity requirements are 100 percent; default financing rates apply.
 INITIAL_CASH: 100000
 
 # ------------------------------------------------------------------------------
-# HISTORICAL PERIOD
+# HISTORICAL EXECUTION PERIOD
 # ------------------------------------------------------------------------------
-# Covers January 1, 2016 through June 30, 2026, inclusive, in UTC.
-# Execution includes FROM and excludes TO.
-# TO is midnight UTC on July 1, 2026, including all of June 30.
+# Includes January 1, 2016 through the entire UTC day of June 30, 2026.
+# FROM is inclusive. The explicitly requested TO timestamp is exclusive:
+# events at or after July 1, 2026 at midnight UTC are outside the simulation.
 FROM: 2016-01-01T00:00:00Z
 TO: 2026-07-01T00:00:00Z
 

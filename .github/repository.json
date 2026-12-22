@@ -1,7 +1,7 @@
 {
   "repository": "rocksoldi/whalerider",
-  "description": "Systematic trading research with WhaleRider Lab and MCP. Explore the Researcher’s Zone, inspect strategy definitions, and compare backtest results.",
-  "homepage": "https://whalerider.org/",
+  "description": "WhaleRider documentation, example strategies, and backtest reports for systematic trading research.",
+  "homepage": "https://whalerider.org/docs",
   "topics": ["mcp", "systematic-research", "historical-simulation", "backtesting", "quantitative-research", "yaml", "cli", "vscode"],
-  "social_preview": "assets/social-preview.png"
+  "social_preview": "assets/whalerider-social-preview.jpg"
 }

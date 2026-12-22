@@ -1,0 +1,96 @@
+# ==============================================================================
+# WHALERIDER TRADE-PLAN CONFIGURATION
+# ==============================================================================
+# Artifact Name: WEAK_IBS_TRADE_PLAN
+# Purpose: Defines daily SPY entries using weak IBS and two-period RSI.
+# Status: Generated configuration; validation is required before deployment.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+NAME: "WEAK_IBS_TRADE_PLAN"
+SIDE: LONG
+
+# ------------------------------------------------------------------------------
+# RISK MANAGEMENT
+# ------------------------------------------------------------------------------
+# Requests an exit after 60 elapsed calendar days, independently of IBS.
+# Holding exits are checked on evaluation events, not by a wall-clock timer.
+RISK:
+  HOLDING_MAX_PERIOD: 60D
+
+# ------------------------------------------------------------------------------
+# MARKET UNIVERSE
+# ------------------------------------------------------------------------------
+# Restricts evaluation and trading to SPY, an exchange-traded fund.
+UNIVERSE:
+  SECURITY_TYPES:
+    - ETF
+  TICKERS:
+    - SPY
+
+# ------------------------------------------------------------------------------
+# INDICATORS
+# ------------------------------------------------------------------------------
+# Uses native daily candles directly; RSI is the only lookback calculation.
+# The caller must arrange evaluation after each completed daily candle;
+# DAY specifies source granularity, not an exact after-close execution schedule.
+INDICATORS:
+  # A strictly positive range is required for either IBS comparison.
+  - NAME: DAILY_RANGE
+    DOMAIN: CANDLE
+    INTERVAL: DAY
+    MEASUREMENT: High - Low
+
+  # IBS is a dimensionless fraction calculated from one daily candle.
+  # Missing inputs or a nonfinite division produce no usable value, not zero.
+  - NAME: DAILY_IBS
+    DOMAIN: CANDLE
+    INTERVAL: DAY
+    MEASUREMENT: (Close - Low) / (High - Low)
+
+  # Applies the two-period RSI specifically to native daily closing prices.
+  - NAME: RSI_2
+    DOMAIN: CANDLE
+    INTERVAL: DAY
+    MEASUREMENT: Close
+    STEPS:
+      - TYPE: RSI
+        LOOKBACK: 2
+
+# ------------------------------------------------------------------------------
+# SIGNALS
+# ------------------------------------------------------------------------------
+# Every condition fails when any required indicator lacks a usable value.
+# IBS comparisons additionally require a strictly positive daily range.
+SIGNALS:
+  - NAME: WEAK_IBS
+    IS: DAILY_RANGE > 0 AND DAILY_IBS < 0.1
+    MISSING_DATA: FALSE
+
+  - NAME: RSI_BELOW_35
+    IS: RSI_2 < 35
+    MISSING_DATA: FALSE
+
+  - NAME: STRONG_IBS
+    IS: DAILY_RANGE > 0 AND DAILY_IBS > 0.8
+    MISSING_DATA: FALSE
+
+# ------------------------------------------------------------------------------
+# ENTRY AND EXIT CRITERIA
+# ------------------------------------------------------------------------------
+# Entry requires both weak IBS and low RSI at the same daily evaluation.
+# Strong IBS requests an exit; the independent 60-day holding rule remains
+# effective when IBS data is missing or the candle range is invalid.
+CRITERIA:
+  ENTER:
+    IF: WEAK_IBS AND RSI_BELOW_35
+  EXIT:
+    IF: STRONG_IBS
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================

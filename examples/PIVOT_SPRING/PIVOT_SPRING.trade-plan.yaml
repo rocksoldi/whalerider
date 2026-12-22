@@ -2,25 +2,21 @@
 # WHALERIDER TRADE-PLAN CONFIGURATION
 # ==============================================================================
 # Artifact Name: PIVOT_SPRING_TRADE_PLAN
-# Purpose: Defines market scope, calculations, signals, and trading decisions.
+# Purpose: Defines a three-stage daily pivot spring entry with ratio filters.
 # Status: Generated configuration; validation is required before deployment.
 # Website: https://whalerider.org
 # WhaleRider © 2026 RockSoldi. All rights reserved.
 # ------------------------------------------------------------------------------
 
-# ------------------------------------------------------------------------------
-# PLAN IDENTITY AND DIRECTION
-# ------------------------------------------------------------------------------
-# Defines a long-only, sequential monthly-pivot spring setup.
 NAME: "PIVOT_SPRING_TRADE_PLAN"
 SIDE: LONG
 
 # ------------------------------------------------------------------------------
 # RISK MANAGEMENT
 # ------------------------------------------------------------------------------
-# Limits holding to 30 calendar days and prohibits capital replacement.
-# Stop and target distances are 1.5 ATR; adverse entry slippage is 0.25 ATR.
-# These boundaries are evaluated controls, not guaranteed execution prices.
+# Uses fourteen daily bars for ATR and a thirty-calendar-day holding limit.
+# Stop loss and profit target are each 1.5 ATR; adverse entry slippage is 0.25 ATR.
+# Risk exits occur at evaluations; execution prices and loss limits are not assured.
 RISK:
   HOLDING_MAX_PERIOD: 30D
   REPLACEMENT_MODE: NONE
@@ -34,7 +30,8 @@ RISK:
 # ------------------------------------------------------------------------------
 # MARKET UNIVERSE
 # ------------------------------------------------------------------------------
-# Restricts trading to stocks with point-in-time NASDAQ-100 membership.
+# Restricts evaluation to stocks in the NASDAQ-100 at the evaluation event time.
+# Historical index membership is point-in-time rather than current membership.
 UNIVERSE:
   SECURITY_TYPES:
     - STOCK
@@ -42,11 +39,11 @@ UNIVERSE:
     - NASDAQ100
 
 # ------------------------------------------------------------------------------
-# INDICATOR CALCULATIONS
+# INDICATOR DEFINITIONS
 # ------------------------------------------------------------------------------
-# Daily price observations drive the ordered setup and recovery confirmation.
-# Standard S2 pivots refresh at their respective calendar boundaries.
-# Fundamental ratios use decimal fractions: 0.15 is 15%; 0.10 is 10%.
+# Reads current daily prices and company ratios without prior-bar offsets.
+# Calendar pivots use daily input with monthly and weekly recomputation.
+# Standalone ATR_14 remains independent of the risk mapping's ATR calculation.
 INDICATORS:
   - NAME: DAILY_LOW
     DOMAIN: CANDLE
@@ -58,8 +55,8 @@ INDICATORS:
     MEASUREMENT: Close
     INTERVAL: DAY
 
-  # Monthly pivots receive a 60-daily-bar calculation history.
-  - NAME: MONTHLY_S2
+  # Monthly S2 uses a standard monthly pivot and sixty daily input candles.
+  - NAME: MONTHLY_PIVOT_S2
     DOMAIN: CANDLE
     INTERVAL: DAY
     EVALUATION_INTERVAL: MONTH
@@ -71,8 +68,8 @@ INDICATORS:
           WINDOW_SIZE: MONTH
           LEVEL: S2
 
-  # Weekly pivots receive a 20-daily-bar calculation history.
-  - NAME: WEEKLY_S2
+  # Weekly S2 uses a standard weekly pivot and twenty daily input candles.
+  - NAME: WEEKLY_PIVOT_S2
     DOMAIN: CANDLE
     INTERVAL: DAY
     EVALUATION_INTERVAL: WEEK
@@ -84,7 +81,6 @@ INDICATORS:
           WINDOW_SIZE: WEEK
           LEVEL: S2
 
-  # Exposes daily ATR independently of the matching execution-risk calculation.
   - NAME: ATR_14
     DOMAIN: CANDLE
     INTERVAL: DAY
@@ -92,53 +88,46 @@ INDICATORS:
       - TYPE: ATR
         LOOKBACK: 14
 
+  # Company-ratio measurements are fractions: 0.15 is 15% and 0.10 is 10%.
   - NAME: OPERATING_PROFIT_MARGIN
     DOMAIN: RATIO
     MEASUREMENT: OperatingProfitMargin
 
-  - NAME: OPERATING_CASH_FLOW_TO_SALES
+  - NAME: OPERATING_CASH_FLOW_SALES_RATIO
     DOMAIN: RATIO
     MEASUREMENT: OperatingCashFlowSalesRatio
 
 # ------------------------------------------------------------------------------
-# BOOLEAN SIGNALS
+# ENTRY SIGNALS
 # ------------------------------------------------------------------------------
-# All price and fundamental comparisons preserve the requested strict inequalities.
-# Unavailable evidence cannot satisfy a setup stage or entry requirement.
+# Strict comparisons define the three entry stages from current available values.
+# Every stage fails when any indicator required by its expression is unavailable.
 SIGNALS:
   - NAME: LOW_ABOVE_MONTHLY_S2
-    IS: DAILY_LOW > MONTHLY_S2
+    IS: DAILY_LOW > MONTHLY_PIVOT_S2
     MISSING_DATA: FALSE
 
   - NAME: LOW_BELOW_MONTHLY_S2
-    IS: DAILY_LOW < MONTHLY_S2
+    IS: DAILY_LOW < MONTHLY_PIVOT_S2
     MISSING_DATA: FALSE
 
-  - NAME: CLOSE_ABOVE_WEEKLY_S2
-    IS: DAILY_CLOSE > WEEKLY_S2
-    MISSING_DATA: FALSE
-
-  - NAME: OPERATING_MARGIN_QUALIFIED
-    IS: OPERATING_PROFIT_MARGIN > 0.15
-    MISSING_DATA: FALSE
-
-  - NAME: OPERATING_CASH_FLOW_QUALIFIED
-    IS: OPERATING_CASH_FLOW_TO_SALES > 0.10
+  - NAME: RECOVERY_WITH_OPERATING_STRENGTH
+    IS: DAILY_CLOSE > WEEKLY_PIVOT_S2 AND OPERATING_PROFIT_MARGIN > 0.15 AND OPERATING_CASH_FLOW_SALES_RATIO > 0.10
     MISSING_DATA: FALSE
 
 # ------------------------------------------------------------------------------
-# SEQUENTIAL ENTRY WORKFLOW
+# ENTRY WORKFLOW
 # ------------------------------------------------------------------------------
-# First observe a low above monthly S2, then a low below monthly S2.
-# Complete entry on a close above weekly S2 with both fundamentals qualifying.
-# No signal-based exit is defined; holding and ATR risk controls govern exits.
+# Exactly three nested stages progress using NEXT alone, with no added wait.
+# Stage three requires price recovery and both ratio thresholds simultaneously.
+# Exits are governed solely by the ATR boundaries and calendar holding limit.
 CRITERIA:
   ENTER:
     IF: LOW_ABOVE_MONTHLY_S2
     NEXT:
       - IF: LOW_BELOW_MONTHLY_S2
         NEXT:
-          - IF: CLOSE_ABOVE_WEEKLY_S2 AND OPERATING_MARGIN_QUALIFIED AND OPERATING_CASH_FLOW_QUALIFIED
+          - IF: RECOVERY_WITH_OPERATING_STRENGTH
 
 # ------------------------------------------------------------------------------
 # TERMS OF SERVICE

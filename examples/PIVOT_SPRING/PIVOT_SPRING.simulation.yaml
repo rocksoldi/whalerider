@@ -1,0 +1,49 @@
+# ==============================================================================
+# WHALERIDER SIMULATION CONFIGURATION
+# ==============================================================================
+# Artifact Name: PIVOT_SPRING_SIMULATION
+# Purpose: Defines a historical single-strategy simulation and shared account.
+# Status: Generated configuration; validation is required before execution.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+# SIMULATION IDENTITY
+# ------------------------------------------------------------------------------
+# Omitting VERSION selects an unversioned simulation definition.
+NAME: "PIVOT_SPRING_SIMULATION"
+
+# ------------------------------------------------------------------------------
+# STRATEGY ALLOCATION
+# ------------------------------------------------------------------------------
+# References the exact existing unversioned strategy.
+# No strategy-specific gross-exposure cap is set.
+# Exposure remains constrained by the account's available buying power.
+STRATEGIES:
+  - STRATEGY_NAME: PIVOT_SPRING_STRATEGY
+
+# ------------------------------------------------------------------------------
+# INITIAL ACCOUNT CAPITAL
+# ------------------------------------------------------------------------------
+# Starts the simulation with USD 100,000 in cash and equity.
+# Margin configuration is omitted because none was requested.
+# Default equity requirements are 100%; default annual margin interest is
+# 6.5% on a 360-day basis, with a 0% annual short-borrow rate.
+INITIAL_CASH: 100000
+
+# ------------------------------------------------------------------------------
+# HISTORICAL EXECUTION PERIOD
+# ------------------------------------------------------------------------------
+# Includes January 1, 2016 through June 30, 2026, inclusive, in UTC.
+# FROM is inclusive. The explicitly requested TO timestamp is exclusive,
+# preserving all events on June 30, 2026 before midnight UTC on July 1.
+FROM: 2016-01-01T00:00:00Z
+TO: 2026-07-01T00:00:00Z
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================

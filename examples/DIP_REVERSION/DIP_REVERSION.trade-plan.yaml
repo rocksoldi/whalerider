@@ -1,0 +1,151 @@
+# ==============================================================================
+# WHALERIDER TRADE-PLAN CONFIGURATION
+# ==============================================================================
+# Artifact Name: DIP_REVERSION_TRADE_PLAN
+# Purpose: Defines daily dip-reversion entries, exits, and holding controls.
+# Status: Generated configuration; validation is required before deployment.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+# ARTIFACT IDENTITY AND DIRECTION
+# ------------------------------------------------------------------------------
+# This unversioned trade plan opens long positions only.
+NAME: "DIP_REVERSION_TRADE_PLAN"
+SIDE: LONG
+
+# ------------------------------------------------------------------------------
+# RISK MANAGEMENT
+# ------------------------------------------------------------------------------
+# Limits holding time to 45 calendar days and disables capital replacement.
+# Stop and adverse entry-slippage distances use 14-period daily ATR.
+# Risk exits are evaluation-based, not guaranteed execution prices.
+RISK:
+  HOLDING_MAX_PERIOD: 45D
+  REPLACEMENT_MODE: NONE
+  ATR:
+    LOOKBACK: 14
+    INTERVAL: DAY
+    STOP_LOSS: 2.5
+    MAX_SLIPPAGE: 0.25
+
+# ------------------------------------------------------------------------------
+# MARKET UNIVERSE
+# ------------------------------------------------------------------------------
+# Restricts trading to stocks with point-in-time NASDAQ-100 membership.
+# Historical evaluations use membership applicable on each evaluation date.
+UNIVERSE:
+  SECURITY_TYPES:
+    - STOCK
+  MARKET_INDICES:
+    - NASDAQ100
+
+# ------------------------------------------------------------------------------
+# INDICATOR DEFINITIONS
+# ------------------------------------------------------------------------------
+# Stock and index price calculations use daily observations.
+# Company ratios use observations from 550 through 120 calendar days ago.
+# Margin and cash-flow-to-sales values are decimal ratios, not percentages.
+INDICATORS:
+  # Retains the evaluated stock's current daily closing price.
+  - NAME: C
+    DOMAIN: CANDLE
+    MEASUREMENT: Close
+    INTERVAL: DAY
+
+  # Calculates the 20-day simple moving average of stock closing prices.
+  - NAME: SMA20
+    DOMAIN: CANDLE
+    MEASUREMENT: Close
+    INTERVAL: DAY
+    STEPS:
+      - TYPE: SMA
+        LOOKBACK: 20
+
+  # Leaves measurement unset so ATR receives complete daily candles.
+  - NAME: ATR14
+    DOMAIN: CANDLE
+    INTERVAL: DAY
+    STEPS:
+      - TYPE: ATR
+        LOOKBACK: 14
+
+  # Returns KAMA's efficiency ratio with the requested 120-bar lookback.
+  # Source measurement remains unset.
+  - NAME: ER10
+    DOMAIN: CANDLE
+    INTERVAL: DAY
+    STEPS:
+      - TYPE: KAMA
+        LOOKBACK: 120
+        ARGS:
+          FAST_PERIODS: 2
+          SLOW_PERIODS: 30
+          ER_PERIODS: 10
+          KAMA_METRIC: ER
+
+  # Reads operating profit margin without additional transformations.
+  - NAME: OPM
+    DOMAIN: RATIO
+    MEASUREMENT: OperatingProfitMargin
+    FROM_TIME_AGO: 550D
+    TO_TIME_AGO: 120D
+
+  # Reads operating cash flow divided by sales as a decimal ratio.
+  - NAME: OCF
+    DOMAIN: RATIO
+    MEASUREMENT: OperatingCashFlowSalesRatio
+    FROM_TIME_AGO: 550D
+    TO_TIME_AGO: 120D
+
+  # Reads the same daily VIX index close for every evaluated stock.
+  - NAME: V
+    DOMAIN: INDEX
+    MEASUREMENT: Close
+    INTERVAL: DAY
+    EXPLICIT_TICKER: "^VIX"
+
+  # Calculates a 20-day exponential moving average of VIX closes.
+  - NAME: VE20
+    DOMAIN: INDEX
+    MEASUREMENT: Close
+    INTERVAL: DAY
+    EXPLICIT_TICKER: "^VIX"
+    STEPS:
+      - TYPE: EMA
+        LOOKBACK: 20
+
+# ------------------------------------------------------------------------------
+# TRADING SIGNALS
+# ------------------------------------------------------------------------------
+# Entry requires all five strict comparisons simultaneously.
+# Ratio thresholds 0.10 and 0.05 represent 10% and 5%, respectively.
+# Any missing required input makes the entire dependent signal false.
+SIGNALS:
+  - NAME: ENTRY_SETUP
+    IS: (C < SMA20 - ATR14) AND (ER10 < 0.50) AND (V < VE20) AND (OPM > 0.10) AND (OCF > 0.05)
+    MISSING_DATA: FALSE
+
+  - NAME: EXIT_SETUP
+    IS: (C > SMA20 + 0.5 * ATR14) OR ((V > VE20) AND (V > 25))
+    MISSING_DATA: FALSE
+
+# ------------------------------------------------------------------------------
+# ENTRY AND EXIT CRITERIA
+# ------------------------------------------------------------------------------
+# Uses single-stage entry and exit decisions without streaks or freezing.
+# Exit requests remain subject to eligible evaluations and market availability.
+# Holding-period and ATR stop-loss exits operate independently of EXIT_SETUP.
+CRITERIA:
+  ENTER:
+    IF: ENTRY_SETUP
+  EXIT:
+    IF: EXIT_SETUP
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================

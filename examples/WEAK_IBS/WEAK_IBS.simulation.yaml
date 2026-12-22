@@ -1,0 +1,59 @@
+# ==============================================================================
+# WHALERIDER SIMULATION CONFIGURATION
+# ==============================================================================
+# Artifact Name: WEAK_IBS_SIMULATION
+# Purpose: Defines a historical multi-strategy simulation and account model.
+# Status: Generated configuration; validation is required before execution.
+# Website: https://whalerider.org
+# WhaleRider © 2026 RockSoldi. All rights reserved.
+# ------------------------------------------------------------------------------
+
+# ------------------------------------------------------------------------------
+# SIMULATION IDENTITY
+# ------------------------------------------------------------------------------
+# This simulation is unversioned; VERSION is intentionally omitted.
+NAME: "WEAK_IBS_SIMULATION"
+
+# ------------------------------------------------------------------------------
+# STRATEGY ALLOCATION
+# ------------------------------------------------------------------------------
+# References only the existing unversioned WEAK_IBS_STRATEGY.
+# The referenced strategy must be deployed in the destination organization.
+# No strategy-specific gross-equity-exposure cap is imposed.
+STRATEGIES:
+  - STRATEGY_NAME: WEAK_IBS_STRATEGY
+
+# ------------------------------------------------------------------------------
+# SHARED ACCOUNT
+# ------------------------------------------------------------------------------
+# Starts the shared simulation account with USD 100,000 in cash and equity.
+# No margin configuration is requested; native defaults apply:
+# initial and maintenance equity requirements are both 100%.
+# Default annual margin interest is 6.5% on a 360-day basis;
+# the default annual short-borrow rate is 0%.
+INITIAL_CASH: 100000
+
+# ------------------------------------------------------------------------------
+# HISTORICAL PERIOD
+# ------------------------------------------------------------------------------
+# Includes January 1, 2016 through June 30, 2026 in UTC.
+# FROM is inclusive; TO is the explicitly requested exclusive boundary.
+# Events at or after midnight UTC on July 1, 2026 are excluded.
+FROM: 2016-01-01T00:00:00Z
+TO: 2026-07-01T00:00:00Z
+
+# ------------------------------------------------------------------------------
+# NATIVE EVALUATION TIMING
+# ------------------------------------------------------------------------------
+# The referenced trade plan is intended to use native daily SPY candles
+# and evaluate once per trading day after the daily candle closes.
+# Execution relies on the referenced strategy and native simulation behavior.
+# The simulation schema provides no evaluation-schedule or candle-close
+# timing override; this artifact cannot independently enforce that timing.
+
+# ------------------------------------------------------------------------------
+# TERMS OF SERVICE
+# ------------------------------------------------------------------------------
+# For technical and informational use only. Not investment advice.
+# Terms and risk disclosures: https://whalerider.org/terms
+# ==============================================================================
