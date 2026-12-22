@@ -28,61 +28,65 @@ https://mcp.whalerider.org
 - **Run a backtest.** Start a deterministic or shuffled run and check its status.
 - **Review the results.** Open scorecards, equity curves, and return charts. Use trade details, the daily ledger, and comparisons to investigate what drove the results. Compatible clients display the native reports as MCP Apps.
 
-## Pivot Spring
+## MCP report gallery
 
-Can financially strong Nasdaq-100 stocks recover after breaking below monthly support? Pivot Spring combines point-in-time index membership, fundamental filters, and a staged recovery rule. The screenshots follow the recorded sample run from its scorecard to individual trades and show how it compares with Dip Reversion over the same period.
+These static charts use WhaleRider MCP results from the Weak IBS and MFI Pullback backtests completed on December 21, 2026. The individual reports show Weak IBS. The comparison reports use the two runs' shared valuation period.
 
-[Explore the interactive reports](https://whalerider.org/#report-gallery) · [View the Pivot Spring definitions](examples/pivot-spring/README.md)
+[Explore the interactive report gallery](https://whalerider.org/#report-gallery) · [View the Weak IBS definitions](examples/weak-ibs/README.md)
 
-![Pivot Spring performance scorecard](assets/report-gallery/summary.png)
+![Weak IBS performance scorecard](assets/report-gallery/summary.png)
 
 <details>
-<summary>Equity, annual performance, and monthly heatmap</summary>
+<summary>Equity, annual performance, monthly returns, and market exposure</summary>
 
-![Pivot Spring marked account equity](assets/report-gallery/equity.png)
+![Weak IBS marked account equity](assets/report-gallery/equity.png)
 
-![Pivot Spring annual performance](assets/report-gallery/annual.png)
+![Weak IBS annual performance](assets/report-gallery/annual.png)
 
-![Pivot Spring monthly performance heatmap](assets/report-gallery/monthly.png)
+![Weak IBS monthly performance heatmap](assets/report-gallery/monthly.png)
+
+![Weak IBS market exposure and rolling beta against SPY](assets/report-gallery/market-exposure.png)
 
 </details>
 
 <details>
-<summary>Trade list, candlesticks, returns, and stock selection</summary>
+<summary>Trades, candlesticks, returns, ticker P&L, and stock selection</summary>
 
-![Pivot Spring trade list](assets/report-gallery/trades.png)
+![Weak IBS trade list](assets/report-gallery/trades.png)
 
-![AAPL candlestick chart with Pivot Spring entry and exit markers](assets/report-gallery/trade-0.png)
+![SPY candlestick chart with Weak IBS entry and exit markers](assets/report-gallery/trade-0.png)
 
-![Pivot Spring trade-return distribution](assets/report-gallery/trade-distribution.png)
+![Weak IBS trade-return distribution](assets/report-gallery/trade-distribution.png)
 
-![Pivot Spring stock selection against a randomized control](assets/report-gallery/selection.png)
+![Weak IBS net profit and loss by ticker](assets/report-gallery/stock-pnl.png)
+
+![Weak IBS stock-selection report showing zero matched control entries](assets/report-gallery/selection.png)
 
 </details>
 
 <details>
 <summary>Ledger and daily snapshots</summary>
 
-![Pivot Spring account ledger](assets/report-gallery/ledger.png)
+![Weak IBS account ledger](assets/report-gallery/ledger.png)
 
-![Pivot Spring daily account snapshots](assets/report-gallery/daily-account-snapshots.png)
+![Weak IBS daily account snapshots](assets/report-gallery/daily-account-snapshots.png)
 
-![Pivot Spring daily position snapshots](assets/report-gallery/daily-position-snapshots.png)
+![Weak IBS daily position snapshots](assets/report-gallery/daily-position-snapshots.png)
 
 </details>
 
 <details>
-<summary>Pivot Spring and Dip Reversion comparison</summary>
+<summary>Weak IBS and MFI Pullback comparison</summary>
 
-![Pivot Spring and Dip Reversion comparison scoreboard](assets/report-gallery/compare-summary.png)
+![Weak IBS and MFI Pullback comparison scoreboard](assets/report-gallery/compare-summary.png)
 
-![Pivot Spring and Dip Reversion equity comparison](assets/report-gallery/compare.png)
+![Weak IBS and MFI Pullback equity comparison](assets/report-gallery/compare.png)
 
-![Pivot Spring and Dip Reversion annual performance comparison](assets/report-gallery/compare-annual.png)
+![Weak IBS and MFI Pullback annual performance comparison](assets/report-gallery/compare-annual.png)
 
-![Pivot Spring and Dip Reversion monthly performance comparison](assets/report-gallery/compare-monthly.png)
+![Weak IBS and MFI Pullback monthly performance comparison](assets/report-gallery/compare-monthly.png)
 
-![Pivot Spring and Dip Reversion performance distribution](assets/report-gallery/compare-distribution.png)
+![Weak IBS and MFI Pullback performance distribution](assets/report-gallery/compare-distribution.png)
 
 </details>
 
