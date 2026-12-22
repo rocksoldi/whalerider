@@ -30,63 +30,48 @@ https://mcp.whalerider.org
 
 ## MCP report gallery
 
-These static charts use WhaleRider MCP results from the Weak IBS and MFI Pullback backtests completed on December 21, 2026. The individual reports show Weak IBS. The comparison reports use the two runs' shared valuation period.
+These static reports use the Strong Buy Transition backtest completed in WhaleRider on December 22, 2026. The deterministic run covered January 2019 through June 2026 and started with $100,000. The WhaleRider run ID is `6b2a5254873006b001134806`.
 
-[Explore the interactive report gallery](https://whalerider.org/#report-gallery) · [View the Weak IBS definitions](examples/weak-ibs/README.md)
+[Explore the interactive report gallery](https://whalerider.org/#report-gallery)
 
-![Weak IBS performance scorecard](assets/report-gallery/summary.png)
+![Strong Buy Transition performance scorecard](assets/report-gallery/summary.svg)
 
 <details>
 <summary>Equity, annual performance, monthly returns, and market exposure</summary>
 
-![Weak IBS marked account equity](assets/report-gallery/equity.png)
+![Strong Buy Transition marked equity and SPY benchmark](assets/report-gallery/equity.svg)
 
-![Weak IBS annual performance](assets/report-gallery/annual.png)
+![Strong Buy Transition annual returns](assets/report-gallery/annual.svg)
 
-![Weak IBS monthly performance heatmap](assets/report-gallery/monthly.png)
+![Strong Buy Transition monthly return heatmap](assets/report-gallery/monthly.svg)
 
-![Weak IBS market exposure and rolling beta against SPY](assets/report-gallery/market-exposure.png)
+![Strong Buy Transition daily gross market exposure](assets/report-gallery/market-exposure.svg)
 
 </details>
 
 <details>
-<summary>Trades, candlesticks, returns, ticker P&L, and stock selection</summary>
+<summary>Trades, returns, ticker P&L, and stock selection</summary>
 
-![Weak IBS trade list](assets/report-gallery/trades.png)
+![Strong Buy Transition sample trades](assets/report-gallery/trades.svg)
 
-![SPY candlestick chart with Weak IBS entry and exit markers](assets/report-gallery/trade-0.png)
+![NTES candlesticks with Strong Buy Transition entry and exit markers](assets/report-gallery/trade-0.svg)
 
-![Weak IBS trade-return distribution](assets/report-gallery/trade-distribution.png)
+![Strong Buy Transition net trade-return distribution](assets/report-gallery/trade-distribution.svg)
 
-![Weak IBS net profit and loss by ticker](assets/report-gallery/stock-pnl.png)
+![Largest gains and losses by ticker for Strong Buy Transition](assets/report-gallery/stock-pnl.svg)
 
-![Weak IBS stock-selection report showing zero matched control entries](assets/report-gallery/selection.png)
+![Strong Buy Transition stock selection versus randomized controls](assets/report-gallery/selection.svg)
 
 </details>
 
 <details>
 <summary>Ledger and daily snapshots</summary>
 
-![Weak IBS account ledger](assets/report-gallery/ledger.png)
+![Strong Buy Transition opening account ledger](assets/report-gallery/ledger.svg)
 
-![Weak IBS daily account snapshots](assets/report-gallery/daily-account-snapshots.png)
+![Strong Buy Transition daily account snapshots for June 2026](assets/report-gallery/daily-account-snapshots.svg)
 
-![Weak IBS daily position snapshots](assets/report-gallery/daily-position-snapshots.png)
-
-</details>
-
-<details>
-<summary>Weak IBS and MFI Pullback comparison</summary>
-
-![Weak IBS and MFI Pullback comparison scoreboard](assets/report-gallery/compare-summary.png)
-
-![Weak IBS and MFI Pullback equity comparison](assets/report-gallery/compare.png)
-
-![Weak IBS and MFI Pullback annual performance comparison](assets/report-gallery/compare-annual.png)
-
-![Weak IBS and MFI Pullback monthly performance comparison](assets/report-gallery/compare-monthly.png)
-
-![Weak IBS and MFI Pullback performance distribution](assets/report-gallery/compare-distribution.png)
+![Strong Buy Transition daily position snapshots for June 2026](assets/report-gallery/daily-position-snapshots.svg)
 
 </details>
 
